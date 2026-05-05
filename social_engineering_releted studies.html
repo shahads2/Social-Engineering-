@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Social Engineering Toolkit | Group 5</title>
+
+<style>
+:root{--primary:#1a2a4a;--accent:#2f80ed;--al:#e8f0fd;--green:#1a7a45;--gl:#eafaf1;--gb:#a3d9b8;--red:#b83232;--rl:#fdf0ef;--rb:#f5bcb5;--gray:#f5f7fa;--bdr:#e0e6ed;--txt:#1e2530;--muted:#6b7a8d;--white:#fff;--rad:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--gray);color:var(--txt);font-size:15px}
+header{background:linear-gradient(135deg,#1a2a4a 0%,#2f4a7a 100%);color:#fff;padding:2rem 1.5rem 1.75rem;text-align:center;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;background:rgba(47,128,237,0.12);border-radius:50%}
+header::after{content:'';position:absolute;bottom:-30px;left:-30px;width:140px;height:140px;background:rgba(255,255,255,0.05);border-radius:50%}
+header h1{font-size:1.75rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:4px;position:relative;z-index:1}
+header p{font-size:0.87rem;opacity:0.72;position:relative;z-index:1}
+.tabs{display:flex;background:var(--white);border-bottom:2px solid var(--bdr);position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.07)}
+.tb{flex:1;padding:.85rem .5rem;border:none;background:transparent;cursor:pointer;font-size:.88rem;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;transition:all .2s;font-family:inherit}
+.tb:hover{color:var(--accent);background:var(--al)}
+.tb.on{color:var(--accent);border-bottom-color:var(--accent);background:var(--al)}
+.pg{display:none;padding:1.5rem 1.25rem;max-width:1100px;margin:0 auto}
+.pg.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.1rem}
+.card{background:var(--white);border-radius:var(--rad);border:1.5px solid var(--bdr);padding:1.25rem;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;display:flex;flex-direction:column;gap:9px}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 28px rgba(47,128,237,0.15);border-color:var(--accent)}
+.cn{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent);background:var(--al);padding:3px 10px;border-radius:20px;display:inline-block;width:fit-content}
+.card h3{font-size:.94rem;font-weight:700;color:var(--primary);line-height:1.4}
+.card .prev{font-size:.83rem;color:var(--muted);line-height:1.65;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:10px;padding:3px 9px;background:var(--gray);color:var(--muted);border-radius:20px;border:1px solid var(--bdr)}
+.cta{font-size:.82rem;font-weight:700;color:var(--accent);margin-top:2px}
+.back{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1.5px solid var(--bdr);padding:7px 15px;border-radius:8px;cursor:pointer;font-size:.88rem;font-weight:600;color:var(--muted);margin-bottom:1.25rem;font-family:inherit;transition:all .18s}
+.back:hover{border-color:var(--accent);color:var(--accent);background:var(--al)}
+.hero{background:linear-gradient(135deg,#1a2a4a,#2f4a7a);color:#fff;border-radius:var(--rad);padding:1.75rem;margin-bottom:1.25rem}
+.hero .dn{font-size:10px;font-weight:700;letter-spacing:1px;opacity:.65;margin-bottom:7px}
+.hero h2{font-size:1.35rem;font-weight:800;line-height:1.35;margin-bottom:.65rem}
+.hero .dd{font-size:.9rem;opacity:.88;line-height:1.75}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+@media(max-width:580px){.two{grid-template-columns:1fr}}
+.ib{background:var(--white);border:1.5px solid var(--bdr);border-radius:var(--rad);padding:1.15rem}
+.ib h4{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:9px;font-weight:700}
+.ib p{font-size:.88rem;line-height:1.7;color:var(--txt)}
+.sb{background:var(--gl);border:1.5px solid var(--gb);border-radius:var(--rad);padding:1.15rem}
+.sb h4{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:10px;font-weight:700}
+.lb{background:var(--rl);border:1.5px solid var(--rb);border-radius:var(--rad);padding:1.15rem}
+.lb h4{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--red);margin-bottom:10px;font-weight:700}
+.blist{list-style:none;display:flex;flex-direction:column;gap:8px}
+.blist li{font-size:.87rem;line-height:1.6;display:flex;gap:8px;align-items:flex-start}
+.dot{flex-shrink:0;width:7px;height:7px;border-radius:50%;margin-top:5px}
+.dg{background:var(--green)}.dr{background:var(--red)}
+.sl{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#fff;padding:.72rem 1.4rem;border-radius:8px;text-decoration:none;font-weight:700;font-size:.88rem;transition:background .2s;margin-top:4px}
+.sl:hover{background:#1a6cd1}
+.nav-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.nb{padding:7px 15px;border-radius:8px;border:1.5px solid var(--bdr);background:transparent;cursor:pointer;font-size:.86rem;font-weight:600;color:var(--muted);font-family:inherit;transition:all .15s}
+.nb:hover{border-color:var(--accent);color:var(--accent);background:var(--al)}
+.sec-h{font-size:1.3rem;font-weight:800;color:var(--primary);margin-bottom:4px}
+.sec-s{font-size:.88rem;color:var(--muted);margin-bottom:1.25rem;line-height:1.6}
+.cc{background:var(--white);border:1.5px solid var(--bdr);border-radius:var(--rad);padding:1.35rem;margin-bottom:1.35rem}
+.cl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:11px}
+.cbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:7px;margin-bottom:.9rem}
+.cbi{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:8px;cursor:pointer;border:1.5px solid var(--bdr);font-size:.84rem;color:var(--txt);transition:all .15s;user-select:none}
+.cbi:hover{border-color:var(--accent);background:var(--al)}
+.cbi.on{border-color:var(--accent);background:var(--al);color:var(--accent);font-weight:700}
+.cbi input{width:14px;height:14px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.br{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:7px 17px;border-radius:8px;border:1.5px solid var(--bdr);background:transparent;cursor:pointer;font-size:.85rem;font-weight:700;color:var(--muted);font-family:inherit;transition:all .15s}
+.btn:hover{border-color:var(--accent);color:var(--accent);background:var(--al)}
+.btn.p{background:var(--accent);color:#fff;border-color:var(--accent)}.btn.p:hover{background:#1a6cd1}
+.tw{overflow-x:auto;border-radius:var(--rad);border:1.5px solid var(--bdr);background:var(--white)}
+table{width:100%;border-collapse:collapse;min-width:760px}
+thead th{background:var(--primary);color:#fff;padding:12px 13px;text-align:left;font-size:.77rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+thead th:first-child{border-radius:10px 0 0 0}thead th:last-child{border-radius:0 10px 0 0}
+tbody tr{border-bottom:1px solid var(--bdr);transition:background .12s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--al)}
+tbody td{padding:12px 13px;font-size:.84rem;vertical-align:top;line-height:1.65}
+.tn{font-weight:700;color:var(--primary);min-width:120px}
+.tn small{display:block;font-size:.75rem;font-weight:400;color:var(--muted);margin-top:2px}
+.bdg{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:20px;margin:2px 2px 2px 0;line-height:1.5}
+.bg{background:var(--gl);color:var(--green);border:1px solid var(--gb)}
+.br2{background:var(--rl);color:var(--red);border:1px solid var(--rb)}
+.em td{text-align:center;padding:2.5rem;color:var(--muted);font-size:.92rem}
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:.82rem;border-top:1px solid var(--bdr);margin-top:1rem}
+</style>
+</head>
+<header>
+  <h1>🔐 Social Engineering Toolkit</h1>
+  <p>Group 5 &nbsp;·&nbsp; Jana Alajaji, Shatha Alsahli, Shahad Alotaibi  &nbsp;·&nbsp; IS1489</p>
+</header>
+
+<div class="tabs">
+  <button class="tb on" id="tab-home" onclick="showTab('home')">📚 Studies</button>
+  <button class="tb" id="tab-compare" onclick="showTab('compare')">📊 Comparison Table</button>
+</div>
+
+<div id="pg-home" class="pg on">
+  <div style="margin-bottom:1rem">
+    <h2 style="font-size:1.2rem;font-weight:800;color:var(--primary);margin-bottom:3px">Related Studies</h2>
+    <p style="font-size:.87rem;color:var(--muted)">8 studies on social engineering. Click any card for full details, strengths, limitations and a direct link to the paper.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div id="pg-detail" class="pg">
+  <button class="back" onclick="goBack()">← Back to studies</button>
+  <div id="det"></div>
+</div>
+
+<div id="pg-compare" class="pg">
+  <div class="sec-h">Comparison Table</div>
+  <p class="sec-s">Select which studies to compare side by side, or use "Select all" to view the full comparison at once.</p>
+  <div class="cc">
+    <div class="cl">Choose studies to include</div>
+    <div class="cbg" id="cbg"></div>
+    <div class="br">
+      <button class="btn p" onclick="selAll()">✓ Select all</button>
+      <button class="btn" onclick="clrAll()">✕ Clear all</button>
+    </div>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th style="width:15%">Study</th>
+        <th style="width:22%">Study Focus</th>
+        <th style="width:20%">Method</th>
+        <th style="width:22%">Strengths</th>
+        <th style="width:21%">Limitations</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<footer>© 2026 Al Imam Mohammad Ibn Saud Islamic University &nbsp;·&nbsp; IS1489 Social Engineering Toolkit – Group 5</footer>
+
+<script>
+const S=[
+{num:1,short:"Advanced Social Engineering Attacks",title:"Advanced Social Engineering Attacks",tags:["APTs","Phishing","BYOD","Cybersecurity"],
+desc:"This study explains how social engineering has become a serious threat in virtual communities, particularly for knowledge workers. The increasing use of Bring Your Own Device (BYOD) policies and online communication tools, such as email, Skype, and Dropbox, leads to new attack opportunities. The paper explains how targeted phishing attacks, along with the exploitation of previously unknown vulnerabilities, are used in advanced persistent threats (APTs). It also covered real-world incidents involving companies such as RSA and The New York Times. The study provides a comprehensive classification and overview of advanced social engineering attacks.",
+focus:"Social engineering threats in virtual communities, especially targeting knowledge workers through BYOD and online communication tools.",
+method:"Literature review, classification of attack types, and analysis of real-world APT incidents involving major companies.",
+strengths:["Clearly explains social engineering attacks in a structured way","Explains the risks of modern communication tools and remote work","Shows how attackers combine technical and psychological tactics"],
+limitations:["Outdated — published in 2014 and does not cover current attacks","Describes attacks and prevention methods rather than providing effective technical solutions"],
+scholar:"https://scholar.google.com/scholar?q=Advanced+social+engineering+attacks+Krombholz"},
+
+{num:2,short:"Spear Phishing in a University",title:"Exploring Social Engineering Attacks Using Spear Phishing in a University",tags:["Spear Phishing","SET","University","MFA"],
+desc:"This study examines spear phishing attacks using the Social Engineering Toolkit (SET) in a university setting by experimenting in a controlled laboratory environment. Results showed how easily students and staff can be tricked by illegitimate emails from trusted sources. The study also analyzes user susceptibility and discusses network vulnerability to targeted phishing attacks. The findings show that students are particularly vulnerable to these threats and recommend awareness programs and stronger security measures, such as multi-factor authentication.",
+focus:"User susceptibility to spear phishing in an academic environment, tested through controlled laboratory experiments.",
+method:"Controlled laboratory experiments using the Social Engineering Toolkit (SET) to simulate phishing attacks on students and staff.",
+strengths:["Based on real experiments in a controlled environment","Provides useful security recommendations for students and staff","Explains how to carry out attacks using the Social Engineering Toolkit"],
+limitations:["Small scope — focused only on a university environment","Covers mainly spear phishing and ignores other social engineering techniques"],
+scholar:"https://scholar.google.com/scholar?q=Exploring+social+engineering+attacks+using+spear+phishing+in+a+university"},
+
+{num:3,short:"Social Engineering: Hacking into Humans",title:"Social Engineering: Hacking into Humans",tags:["Phishing","SMS","Phone","Awareness"],
+desc:"This paper explains social engineering as the art of collecting sensitive information from humans rather than hacking technical systems. It mentions that even with advanced technology, humans remain the primary vulnerability. The study discusses types of attacks — such as phishing and deception — carried out through direct methods using email, SMS, or phone calls. It highlights how a lack of awareness increases the risk of attacks and provides supporting proofs along with preventative methods.",
+focus:"Human vulnerability as the primary target in social engineering, emphasizing psychological manipulation over technical exploitation.",
+method:"Conceptual review and classification of social engineering attack types, with supporting examples and discussion of preventive strategies.",
+strengths:["Provides a clear overview of common attack types","Explains the psychological reasons behind human mistakes","Includes simple and practical security examples"],
+limitations:["Covers concepts generally with less technical depth","Focuses mainly on human mistakes rather than system vulnerabilities"],
+scholar:"https://scholar.google.com/scholar?q=Social+Engineering+Hacking+into+Humans+Lohani"},
+
+{num:4,short:"Social Engineering Analysis Framework",title:"Social Engineering Analysis Framework",tags:["Framework","6-Stage Model","Analysis","Taxonomy"],
+desc:"This study presents a comprehensive framework for analyzing social engineering methods, techniques, and procedures. The framework divides the social engineering process into six key stages organized into a structural matrix. It provides a detailed and systematic approach to understanding how these attacks are carried out. The paper compares the proposed framework with older models and analyzes real-world social engineering scenarios to demonstrate practical application.",
+focus:"A structured, six-stage analytical framework for understanding and categorizing the full social engineering attack lifecycle.",
+method:"Framework design and development, comparison with existing models, and validation through real-world scenario analysis.",
+strengths:["Detailed step-by-step breakdown of the attack process","Covers current and future security threats in a structured model","Helps defenders understand the full attack lifecycle"],
+limitations:["The framework may be complex to implement in practice","Requires more research to integrate with other security models"],
+scholar:"https://scholar.google.com/scholar?q=Social+engineering+attack+framework+Mouton"},
+
+{num:5,short:"Using AI for Social Engineering Attacks",title:"Using AI for Social Engineering Attacks",tags:["AI","Deepfakes","Automation","Phishing"],
+desc:"This study explains the role of content generated by artificial intelligence in promoting social engineering attacks. It explains how attackers can use AI techniques to create realistic phishing messages, generate fake content such as audio and videos (deepfakes), and automate attacks — making them more convincing and harder to detect. The study includes practical experiments on a group of participants, as well as analysis of real cases of victims, in order to understand how individuals interact with and are affected by these attacks.",
+focus:"How AI-generated content enhances the realism and scale of social engineering attacks, including deepfakes and automated phishing.",
+method:"Practical experiments with participant groups and real-world AI-powered attack case analysis to study user responses.",
+strengths:["Focused on modern AI-based attack techniques","Based on practical experiments with real participants","Explains why AI makes phishing emails more convincing","Provides real-life examples of deepfake-based financial fraud"],
+limitations:["Some parts are theoretical and not fully based on experiments","Mainly focused on AI-based attacks without covering all social engineering types","Results may not generalize across all environments or platforms"],
+scholar:"https://scholar.google.com/scholar?q=Exploring+the+potential+implications+of+AI-generated+content+in+social+engineering+attacks"},
+
+{num:6,short:"User Awareness Measurement",title:"User Awareness Measurement in Social Engineering",tags:["Vishing","Government","Awareness","Turkey"],
+desc:"This study deals with measuring the level of users' information security awareness through the implementation of real social engineering attacks on employees in government agencies. Phone calls were used to try to obtain sensitive information from employees in order to analyze their behavior and awareness of security risks. The results showed that a large percentage of employees shared sensitive information, indicating poor overall security awareness.",
+focus:"Measuring employee security awareness in government organizations by executing live vishing (voice phishing) attacks.",
+method:"Real-world phone call attacks on government agency employees to test and measure how much sensitive information they disclose.",
+strengths:["Relies on practical experiments in a real-world environment","Provides clear numerical results supporting attack seriousness","Demonstrates that the human element is the weakest security link","Offers practical recommendations such as awareness training programs"],
+limitations:["Focused on a specific environment — government entities in Turkey","Relies on only one type of attack method (phone calls)"],
+scholar:"https://scholar.google.com/scholar?q=User+awareness+measurement+through+social+engineering"},
+
+{num:7,short:"Insider Threats in Organizations",title:"Insider Threats and Social Engineering in Organizations",tags:["Insider Threats","Impersonation","Organizations","Training"],
+desc:"This study deals with internal threats and social engineering attacks within organizations, explaining how attackers can exploit employees — whether intentionally or unintentionally — to access sensitive systems and data. It reviews different types of attacks such as phishing, seduction, and impersonation, and demonstrates the role of behavior analysis and security training in reducing these risks. The results show that human behavior is a major contributing factor in the occurrence of security breaches.",
+focus:"Internal organizational threats caused by employee exploitation through social engineering, both intentional and unintentional.",
+method:"Review and analysis of insider attack types, behavioral analysis frameworks, and the effectiveness of security training programs.",
+strengths:["Combines internal threats with social engineering analysis","Explains risks from both intentional and unintentional employee actions","Covers diverse attack types including phishing and impersonation"],
+limitations:["Focuses only on the organizational environment","Requires advanced detection and prevention systems","Practical solutions are limited to training and behavior analysis"],
+scholar:"https://scholar.google.com/scholar?q=Mitigating+insider+threats+and+social+engineering+tactics"},
+
+{num:8,short:"SMS Phishing (Smishing) Study",title:"SMS Phishing (Smishing) Detection Study",tags:["Smishing","SMS","Mobile","Survey"],
+desc:"This study focuses on mobile social engineering attacks, specifically SMS phishing (smishing). The study examines how users interact with text messages and whether they can distinguish between real and fake messages. The researchers conducted an online survey with 187 participants, showing them a set of messages and asking them to determine whether they were real or fake. The results showed that many users had difficulty distinguishing between messages, illustrating the seriousness of mobile-based social engineering attacks.",
+focus:"User ability to detect SMS phishing (smishing) on mobile devices, measuring susceptibility through message classification tasks.",
+method:"Online survey with 187 participants who were shown a mix of real and fake SMS messages and asked to classify each one.",
+strengths:["Focuses specifically on mobile-based social engineering attacks","Based on real participant experience with concrete test scenarios","Provides clear numerical results supporting its findings","Explains the impact of user behavior on security decisions"],
+limitations:["Only focuses on SMS attacks — ignores other mobile attack vectors","May not fully represent all types of mobile social engineering attacks"],
+scholar:"https://scholar.google.com/scholar?q=A+quantitative+study+of+SMS+phishing+detection"}
+];
+
+let prev='home';
+
+function showTab(n){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+n).classList.add('on');
+  const t=document.getElementById('tab-'+n);
+  if(t)t.classList.add('on');
+  if(n!=='detail')prev=n;
+}
+function goBack(){showTab(prev)}
+
+function renderGrid(){
+  document.getElementById('grid').innerHTML=S.map(s=>`
+    <div class="card" onclick="showDetail(${s.num-1})">
+      <span class="cn">Study ${s.num}</span>
+      <h3>${s.title}</h3>
+      <p class="prev">${s.desc.substring(0,140)}…</p>
+      <div class="tags">${s.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <span class="cta">Read full study →</span>
+    </div>`).join('');
+}
+
+function showDetail(i){
+  const s=S[i];
+  document.getElementById('det').innerHTML=`
+    <div class="hero">
+      <div class="dn">STUDY ${s.num} OF ${S.length}</div>
+      <h2>${s.title}</h2>
+      <p class="dd">${s.desc}</p>
+    </div>
+    <div class="two">
+      <div class="ib"><h4>🎯 Study Focus</h4><p>${s.focus}</p></div>
+      <div class="ib"><h4>🔬 Method</h4><p>${s.method}</p></div>
+    </div>
+    <div class="two">
+      <div class="sb">
+        <h4>✅ Strengths</h4>
+        <ul class="blist">${s.strengths.map(x=>`<li><span class="dot dg"></span>${x}</li>`).join('')}</ul>
+      </div>
+      <div class="lb">
+        <h4>⚠️ Limitations</h4>
+        <ul class="blist">${s.limitations.map(x=>`<li><span class="dot dr"></span>${x}</li>`).join('')}</ul>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <a href="${s.scholar}" target="_blank" class="sl">🔍 View on Google Scholar ↗</a>
+      ${i>0?`<button class="nb" onclick="showDetail(${i-1})">← Study ${S[i-1].num}</button>`:''}
+      ${i<S.length-1?`<button class="nb" onclick="showDetail(${i+1})">Study ${S[i+1].num} →</button>`:''}
+    </div>`;
+  showTab('detail');
+}
+
+function renderCbs(){
+  document.getElementById('cbg').innerHTML=S.map((s,i)=>`
+    <label class="cbi on" id="cbl${i}" onclick="tog(event,${i})">
+      <input type="checkbox" checked id="cb${i}" onclick="event.stopPropagation();tog(event,${i})">
+      <span>Study ${s.num}: ${s.short}</span>
+    </label>`).join('');
+}
+
+function tog(e,i){
+  e.preventDefault();
+  const cb=document.getElementById('cb'+i);
+  cb.checked=!cb.checked;
+  document.getElementById('cbl'+i).className='cbi'+(cb.checked?' on':'');
+  renderTbl();
+}
+
+function selAll(){S.forEach((_,i)=>{document.getElementById('cb'+i).checked=true;document.getElementById('cbl'+i).className='cbi on'});renderTbl()}
+function clrAll(){S.forEach((_,i)=>{document.getElementById('cb'+i).checked=false;document.getElementById('cbl'+i).className='cbi'});renderTbl()}
+
+function getSel(){return S.map((_,i)=>document.getElementById('cb'+i)?.checked?i:null).filter(x=>x!==null)}
+
+function renderTbl(){
+  const sel=getSel();
+  const tb=document.getElementById('tbody');
+  if(!sel.length){tb.innerHTML=`<tr class="em"><td colspan="5">No studies selected. Check at least one study above to view the comparison.</td></tr>`;return}
+  tb.innerHTML=sel.map(i=>{const s=S[i];return`<tr>
+    <td class="tn">Study ${s.num}<small>${s.short}</small></td>
+    <td>${s.focus}</td>
+    <td>${s.method}</td>
+    <td>${s.strengths.map(x=>`<span class="bdg bg">${x}</span>`).join('')}</td>
+    <td>${s.limitations.map(x=>`<span class="bdg br2">${x}</span>`).join('')}</td>
+  </tr>`}).join('');
+}
+
+renderGrid();renderCbs();renderTbl();
+</script>
+</html>
